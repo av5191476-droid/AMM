@@ -1,0 +1,11 @@
+{
+  "name": "@kiiswap/frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "dApp de KiiSwap (sin build): HTML + ES modules + ethers v6 desde CDN",
+  "scripts": {
+    "dev": "npx --yes serve -l 5173 .",
+    "test": "node --test test/amm-math.test.mjs"
+  }
+}

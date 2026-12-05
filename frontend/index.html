@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KiiSwap · AMM en KiiChain</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">◆</span> KiiSwap</div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="swap">Swap</button>
+      <button class="tab" data-tab="liquidity">Liquidez</button>
+      <button class="tab" data-tab="pools">Pools</button>
+    </nav>
+    <div class="wallet">
+      <select id="networkSelect" aria-label="Red"></select>
+      <button id="connectBtn" class="btn primary">Conectar wallet</button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner hidden"></div>
+
+  <main>
+    <!-- SWAP -->
+    <section id="tab-swap" class="card panel">
+      <div class="panel-head">
+        <h2>Intercambiar</h2>
+        <label class="slip">Slippage
+          <input id="slippage" type="number" min="0.01" max="50" step="0.1" value="0.5" />%
+        </label>
+      </div>
+      <div class="field">
+        <div class="row"><span>Pagas</span><span class="muted" id="swapBalIn">Saldo: –</span></div>
+        <div class="row">
+          <input id="swapAmountIn" class="amount" inputmode="decimal" placeholder="0.0" />
+          <select id="swapTokenIn" class="token-select"></select>
+        </div>
+      </div>
+      <button id="flipBtn" class="flip" title="Invertir">⇅</button>
+      <div class="field">
+        <div class="row"><span>Recibes (estimado)</span><span class="muted" id="swapBalOut">Saldo: –</span></div>
+        <div class="row">
+          <input id="swapAmountOut" class="amount" placeholder="0.0" readonly />
+          <select id="swapTokenOut" class="token-select"></select>
+        </div>
+      </div>
+      <dl class="details" id="swapDetails">
+        <div><dt>Ruta</dt><dd id="swapRoute">–</dd></div>
+        <div><dt>Precio</dt><dd id="swapPrice">–</dd></div>
+        <div><dt>Impacto de precio</dt><dd id="swapImpact">–</dd></div>
+        <div><dt>Mínimo recibido</dt><dd id="swapMin">–</dd></div>
+        <div><dt>Comisión LP</dt><dd>0,30 %</dd></div>
+      </dl>
+      <button id="swapBtn" class="btn primary wide" disabled>Conecta tu wallet</button>
+    </section>
+
+    <!-- LIQUIDEZ -->
+    <section id="tab-liquidity" class="card panel hidden">
+      <div class="panel-head">
+        <h2>Añadir liquidez</h2>
+      </div>
+      <div class="field">
+        <div class="row"><span>Token A</span><span class="muted" id="liqBalA">Saldo: –</span></div>
+        <div class="row">
+          <input id="liqAmountA" class="amount" inputmode="decimal" placeholder="0.0" />
+          <select id="liqTokenA" class="token-select"></select>
+        </div>
+      </div>
+      <div class="plus">+</div>
+      <div class="field">
+        <div class="row"><span>Token B</span><span class="muted" id="liqBalB">Saldo: –</span></div>
+        <div class="row">
+          <input id="liqAmountB" class="amount" inputmode="decimal" placeholder="0.0" />
+          <select id="liqTokenB" class="token-select"></select>
+        </div>
+      </div>
+      <p class="muted small" id="liqInfo">Si el pool no existe se creará y tú fijarás el precio inicial.</p>
+      <button id="addLiqBtn" class="btn primary wide" disabled>Conecta tu wallet</button>
+
+      <h2 class="mt">Tus posiciones</h2>
+      <div id="positions" class="list"><p class="muted">Conecta tu wallet para ver tus posiciones.</p></div>
+    </section>
+
+    <!-- POOLS -->
+    <section id="tab-pools" class="card panel wide-panel hidden">
+      <div class="panel-head">
+        <h2>Pools</h2>
+        <button id="refreshPools" class="btn ghost">Actualizar</button>
+      </div>
+      <table class="pools">
+        <thead><tr><th>Par</th><th>Reserva 0</th><th>Reserva 1</th><th>Precio</th><th>Dirección</th></tr></thead>
+        <tbody id="poolsBody"><tr><td colspan="5" class="muted">Cargando…</td></tr></tbody>
+      </table>
+      <div class="import">
+        <input id="importAddr" placeholder="Importar token por dirección 0x…" />
+        <button id="importBtn" class="btn ghost">Importar</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <footer class="foot muted small">
+    KiiSwap · AMM de producto constante para la capa EVM de KiiChain ·
+    <a href="https://docs.kiiglobal.io/docs" target="_blank" rel="noopener">Docs KiiChain</a>
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
