@@ -1,0 +1,22 @@
+{
+  "name": "@kiiswap/contracts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KiiSwap AMM (x*y=k) para la capa EVM de KiiChain",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "coverage": "hardhat coverage",
+    "deploy:local": "hardhat run scripts/deploy.ts --network hardhat",
+    "deploy:testnet": "hardhat run scripts/deploy.ts --network kiiTestnet",
+    "deploy:mainnet": "hardhat run scripts/deploy.ts --network kiiMainnet",
+    "seed:testnet": "hardhat run scripts/seed-pool.ts --network kiiTestnet"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "dotenv": "^16.4.5",
+    "hardhat": "^2.22.17",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.3"
+  }
+}
